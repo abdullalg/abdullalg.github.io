@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABDULLA ALGHANEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+<script>
+/* =========================================================
+   ✏️  عدّل هنا فقط  —  EDIT ONLY THIS PART
+   ========================================================= */
+
+const SITE = {
+  name: "ABDULLA ALGHANEM",
+  instagram: "https://instagram.com/b6bda",
+  email: "byabdulla6tunacans@gmail.com"
+};
+
+/*  SERIES = your photo series, in order.
+    The number (01, 02, 03...) is added automatically.
+    cover  = the photo shown on the home page
+    photos = the photos inside the series
+    text   = anything you want under the photo, or leave it ""   */
+
+const SERIES = [
+  {
+    cover: "photos/01/1.jpg",
+    photos: [
+      { file: "photos/01/1.jpg", text: "" },
+      { file: "photos/01/2.jpg", text: "" },
+      { file: "photos/01/3.jpg", text: "" },
+      { file: "photos/01/4.jpg", text: "" },
+      { file: "photos/01/5.jpg", text: "" },
+      { file: "photos/01/6.jpg", text: "" },
+      { file: "photos/01/7.jpg", text: "" },
+      { file: "photos/01/8.jpg", text: "" },
+      { file: "photos/01/9.jpg", text: "" }
+    ]
+  }
+];
+
+/* =========================================================
+   ⛔  لا تعدّل ما تحت هذا السطر  —  NO NEED TO EDIT BELOW
+   ========================================================= */
+</script>
+
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --fg: #e9e7e2;
+    --dim: #8a8883;
+    --line: #2a2a2a;
+    --font: "Courier Prime", "Courier New", Courier, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 6vw 0;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .name {
+    font-size: clamp(20px, 2.6vw, 30px);
+    letter-spacing: 0.02em;
+    font-weight: 400;
+  }
+  nav { display: flex; align-items: center; gap: 32px; }
+  nav a.link { font-size: 16px; padding-bottom: 3px; border-bottom: 1px solid transparent; transition: border-color .2s; }
+  nav a.link.active, nav a.link:hover { border-bottom-color: var(--fg); }
+  nav a.icon { display: flex; opacity: .85; transition: opacity .2s; }
+  nav a.icon:hover { opacity: 1; }
+  nav svg { width: 22px; height: 22px; }
+
+  main { padding: 12vh 6vw 14vh; }
+
+  /* Portfolio grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9vh 5vw;
+  }
+  .card { display: block; cursor: pointer; }
+  .card .frame { aspect-ratio: 4 / 3; overflow: hidden; background: #161616; }
+  .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .3s; }
+  .card:hover img { opacity: .82; }
+  .card .num { margin-top: 22px; font-size: clamp(24px, 2.4vw, 34px); }
+
+  /* Series page */
+  .series-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 8vh;
+  }
+  .series-head .num { font-size: clamp(34px, 4vw, 54px); }
+  .back { color: var(--dim); font-size: 15px; }
+  .back:hover { color: var(--fg); }
+  .photos {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+  }
+  figure { margin: 0; }
+  figure .tile { aspect-ratio: 3 / 2; overflow: hidden; background: #161616; cursor: zoom-in; }
+  figure img {
+    width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .3s;
+  }
+  figure .tile:hover img { opacity: .85; }
+  figure .ph { height: 100%; aspect-ratio: auto; }
+  figcaption { margin-top: 10px; color: var(--dim); font-size: 14px; }
+  .series-nav {
+    display: flex; justify-content: space-between; margin-top: 14vh;
+    padding-top: 28px; border-top: 1px solid var(--line); font-size: 15px;
+  }
+  .series-nav a { color: var(--dim); }
+  .series-nav a:hover { color: var(--fg); }
+
+
+  /* Placeholder when a photo file is missing */
+  .ph {
+    width: 100%; aspect-ratio: 3 / 2; background: #1a1a1a;
+    display: flex; align-items: center; justify-content: center;
+    color: #4a4a4a; font-size: 13px; letter-spacing: .1em;
+  }
+  .card .ph { height: 100%; aspect-ratio: auto; }
+
+  /* Lightbox */
+  .lb {
+    position: fixed; inset: 0; background: rgba(0,0,0,.97);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 50; padding: 4vh 4vw;
+  }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: 84vh; object-fit: contain; }
+  .lb .cap { margin-top: 16px; color: var(--dim); font-size: 14px; min-height: 1.5em; text-align: center; }
+  .lb button {
+    position: absolute; background: none; border: none; color: var(--fg);
+    font-family: var(--font); font-size: 15px; cursor: pointer; padding: 14px; opacity: .7;
+  }
+  .lb button:hover { opacity: 1; }
+  .lb .close { top: 18px; right: 22px; }
+  .lb .prev { left: 14px; top: 50%; transform: translateY(-50%); }
+  .lb .next { right: 14px; top: 50%; transform: translateY(-50%); }
+  .lb .count { position: absolute; top: 30px; left: 34px; color: var(--dim); font-size: 14px; }
+
+  @media (max-width: 720px) {
+    header { padding: 28px 6vw 0; }
+    nav { gap: 22px; }
+    main { padding-top: 8vh; }
+    .grid { grid-template-columns: 1fr; gap: 7vh; }
+    .photos { grid-template-columns: 1fr; gap: 14px; }
+    .lb .prev, .lb .next { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="name" id="siteName"></a>
+  <nav>
+    <a href="#" class="link" id="navPortfolio">Portfolio</a>
+    <a class="icon" id="navInsta" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="icon" id="navMail" aria-label="Email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+    </a>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<div class="lb" id="lb">
+  <span class="count" id="lbCount"></span>
+  <button class="close" id="lbClose">close</button>
+  <button class="prev" id="lbPrev">&larr;</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <button class="next" id="lbNext">&rarr;</button>
+</div>
+
+<script>
+  const pad = n => String(n).padStart(2, "0");
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+  const app = document.getElementById("app");
+
+  document.title = SITE.name;
+  document.getElementById("siteName").textContent = SITE.name;
+  document.getElementById("navInsta").href = SITE.instagram;
+  document.getElementById("navMail").href = "mailto:" + SITE.email;
+
+  // Show a grey box if a photo file is missing
+  function imgTag(src, cls = "", extra = "") {
+    return `<img src="${esc(src)}" class="${cls}" loading="lazy" alt="" ${extra}
+      onerror="this.outerHTML='<div class=&quot;ph&quot;>PHOTO</div>'">`;
+  }
+
+  function setActive(which) {
+    document.getElementById("navPortfolio").classList.toggle("active", which === "portfolio");
+  }
+
+  function renderPortfolio() {
+    setActive("portfolio");
+    app.innerHTML = `<div class="grid">${
+      SERIES.map((s, i) => `
+        <a class="card" href="#${pad(i + 1)}">
+          <div class="frame">${imgTag(s.cover)}</div>
+          <div class="num">${pad(i + 1)}</div>
+        </a>`).join("")
+    }</div>`;
+  }
+
+  function renderSeries(i) {
+    setActive("portfolio");
+    const s = SERIES[i];
+    const prev = i > 0 ? `<a href="#${pad(i)}">&larr; ${pad(i)}</a>` : `<span></span>`;
+    const next = i < SERIES.length - 1 ? `<a href="#${pad(i + 2)}">${pad(i + 2)} &rarr;</a>` : `<span></span>`;
+    app.innerHTML = `
+      <div class="series-head">
+        <div class="num">${pad(i + 1)}</div>
+        <a class="back" href="#">&larr; back</a>
+      </div>
+      <div class="photos">${
+        s.photos.map((p, k) => `
+          <figure>
+            <div class="tile" data-k="${k}">${imgTag(p.file)}</div>
+            ${p.text ? `<figcaption>${esc(p.text)}</figcaption>` : ""}
+          </figure>`).join("")
+      }</div>
+      <div class="series-nav">${prev}${next}</div>`;
+    app.querySelectorAll("figure .tile").forEach(t =>
+      t.addEventListener("click", () => openLB(i, +t.dataset.k)));
+  }
+
+  function route() {
+    closeLB();
+    const h = location.hash.replace("#", "");
+    if (/^\d+$/.test(h) && SERIES[+h - 1]) renderSeries(+h - 1);
+    else renderPortfolio();
+    window.scrollTo(0, 0);
+  }
+
+  /* Lightbox */
+  const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg");
+  let cur = { s: 0, k: 0 };
+  function showLB() {
+    const list = SERIES[cur.s].photos, p = list[cur.k];
+    lbImg.src = p.file;
+    document.getElementById("lbCap").textContent = p.text || "";
+    document.getElementById("lbCount").textContent = `${cur.k + 1} / ${list.length}`;
+  }
+  function openLB(s, k) { cur = { s, k }; showLB(); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
+  function closeLB() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+  function step(d) {
+    const n = SERIES[cur.s].photos.length;
+    cur.k = (cur.k + d + n) % n; showLB();
+  }
+  document.getElementById("lbClose").onclick = closeLB;
+  document.getElementById("lbPrev").onclick = e => { e.stopPropagation(); step(-1); };
+  document.getElementById("lbNext").onclick = e => { e.stopPropagation(); step(1); };
+  lb.addEventListener("click", e => { if (e.target === lb) closeLB(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLB();
+    if (e.key === "ArrowRight") step(1);
+    if (e.key === "ArrowLeft") step(-1);
+  });
+  let tx = null;
+  lb.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    tx = null;
+  });
+
+  window.addEventListener("hashchange", route);
+  route();
+</script>
+</body>
+</html>
